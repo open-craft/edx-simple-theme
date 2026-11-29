@@ -22,7 +22,8 @@
 
 header.learning-header,
 header.learner-variant-header,
-header.site-header-desktop {
+header.site-header-desktop,
+#root > .min-vh-100 > .flex-grow-0 > header {
   // Set the header background color
   background-color: var(--pgn-color-header-bg);
 
@@ -113,6 +114,21 @@ header.site-header-desktop {
   // Remove border white color from user dropdown in header
   .btn-avatar {
     border-width: 0 !important;
+  }
+}
+
+#root > .min-vh-100 > .flex-grow-0 > header {
+  .notification-button .pgn__icon {
+    --pgn-color-primary-500: var(--pgn-color-header-nav-text);
+    color: var(--pgn-color-header-nav-text);
+  }
+
+  button.btn-outline {
+    color: var(--pgn-color-header-nav-text);
+  }
+
+  a.nav-link {
+    color: var(--pgn-color-header-nav-link, var(--pgn-color-header-nav-text));
   }
 }
 
