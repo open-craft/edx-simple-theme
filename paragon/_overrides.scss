@@ -1,5 +1,14 @@
 @import "variables";
 
+// TinyMCE's content.css in the Communications MFE loads a hardcoded `body` rule
+// (margin, font-family, line-height) that overrides Paragon's `body` selector;
+// higher specificity is required to restore Paragon's body tokens.
+html body {
+  margin: 0;
+  font-family: var(--pgn-typography-font-family-base);
+  line-height: var(--pgn-typography-line-height-base);
+}
+
 @mixin btn-styles($bg, $color, $border-color, $hover-bg, $hover-color, $hover-border-color) {
   background: $bg !important;
   color: $color !important;
@@ -114,6 +123,47 @@ header.site-header-desktop,
   // Remove border white color from user dropdown in header
   .btn-avatar {
     border-width: 0 !important;
+  }
+}
+
+header.learning-header {
+  // LearningHeader renders links (e.g. Help with .text-gray-700) assuming a light
+  // header background; override so they remain readable on dark --pgn-color-header-bg.
+  > .container-xl a:not(.btn):not(.dropdown-item) {
+    color: var(--pgn-color-header-nav-link, var(--pgn-color-header-nav-text)) !important;
+
+    &:hover,
+    &:focus {
+      color: var(--pgn-color-header-nav-text) !important;
+    }
+  }
+
+  // LearningHeader's user dropdown uses .btn-outline-primary (which matches dark
+  // --pgn-color-header-bg) and is affected by the broad header `span` rule above;
+  // scope button CSS vars and restore light-surface dropdown menu text contrast.
+  .user-dropdown {
+    .btn-outline-primary {
+      --pgn-btn-color: var(--pgn-color-header-nav-text);
+      --pgn-btn-border-color: var(--pgn-color-header-nav-text);
+      --pgn-btn-hover-color: var(--pgn-color-header-bg);
+      --pgn-btn-hover-bg: var(--pgn-color-header-nav-text);
+      --pgn-btn-hover-border-color: var(--pgn-color-header-nav-text);
+      --pgn-btn-active-color: var(--pgn-color-header-bg);
+      --pgn-btn-active-bg: var(--pgn-color-header-nav-text);
+      --pgn-btn-active-border-color: var(--pgn-color-header-nav-text);
+      --pgn-btn-focus-color: var(--pgn-color-header-nav-text);
+      --pgn-btn-focus-border-color: var(--pgn-color-header-nav-text);
+
+      span,
+      .pgn__icon,
+      svg {
+        color: inherit;
+      }
+    }
+
+    .dropdown-menu span {
+      color: var(--pgn-color-gray-700);
+    }
   }
 }
 

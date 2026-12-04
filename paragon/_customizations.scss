@@ -1,11 +1,62 @@
 @import url("https://use.typekit.net/mcp8eqb.css");
 
-#courseTabsNavigation a.nav-link.active {
-  font-weight: 700;
+// Paragon's .nav-link has no separate token for hover/focus text color
+// (it reuses --pgn-color-nav-link-text-base) or active font-weight.
+.nav-tabs .nav-link,
+#courseTabsNavigation a.nav-link {
+  &:hover,
+  &:focus {
+    color: var(--pgn-color-link-base);
+  }
+
+  &.active {
+    font-weight: var(--pgn-typography-font-weight-bold);
+  }
 }
-#courseTabsNavigation {
-  border-bottom-width: 2px;
+
+// Course nav wrappers default to transparent over --pgn-color-body-bg; give them
+// a white bar with a single bottom border (suppressing the inner .nav-tabs border).
+#courseTabsNavigation,
+nav.course-tabs-navigation {
+  border-bottom: var(--pgn-size-nav-tabs-border-width) solid var(--pgn-color-nav-tabs-base-border-base);
   background-color: var(--pgn-color-white);
+}
+
+nav.course-tabs-navigation .navbar-nav.nav-tabs {
+  border-bottom: none;
+}
+
+// Communications MFE renders course tabs inside a width-constrained .container > .py-4
+// wrapper rather than a full-width nav element, so matching Learning MFE's full-bleed
+// white bar and bottom border cannot be done via Paragon tokens alone.
+header.learning-header + .container > #main-content > .py-4:has(> .nav.nav-tabs) {
+  background-color: var(--pgn-color-white);
+  padding-top: var(--pgn-spacing-spacer-2) !important;
+  padding-bottom: 0 !important;
+  margin-bottom: var(--pgn-spacing-spacer-4);
+  box-shadow:
+    100vmax 0 0 var(--pgn-color-white),
+    -100vmax 0 0 var(--pgn-color-white),
+    0 var(--pgn-size-nav-tabs-border-width) 0 var(--pgn-color-nav-tabs-base-border-base),
+    100vmax var(--pgn-size-nav-tabs-border-width) 0 var(--pgn-color-nav-tabs-base-border-base),
+    -100vmax var(--pgn-size-nav-tabs-border-width) 0 var(--pgn-color-nav-tabs-base-border-base);
+  clip-path: inset(0 -100vmax calc(var(--pgn-size-nav-tabs-border-width) * -1) -100vmax);
+
+  > .nav.nav-tabs {
+    border-bottom: none;
+  }
+}
+
+// LearningHeader exposes no plugin slot to hide .user-dropdown when PSU injects
+// .psu-my-courses-btn into the help slot; hide it and keep the button from shrinking/wrapping.
+header.learning-header:has(.psu-my-courses-btn) .user-dropdown {
+  display: none;
+}
+
+header.learning-header > .container-xl .psu-my-courses-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-inline-start: var(--pgn-spacing-spacer-2-5);
 }
 
 .unit-container .unit h3 {
