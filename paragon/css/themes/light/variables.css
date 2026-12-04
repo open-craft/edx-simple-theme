@@ -81,7 +81,9 @@
   --pgn-color-btn-text-outline-primary: var(--pgn-color-primary-base);
   --pgn-color-btn-border-outline-primary: var(--pgn-color-primary-base);
   --pgn-color-card-border-base: #C6C6C6FF;
-  --pgn-color-nav-link-text-base: var(--pgn-color-psu-gray);
+  --pgn-color-nav-tabs-base-border-base: var(--pgn-color-gray-200);
+  --pgn-color-navbar-light-hover: #006C9AFF;
+  --pgn-color-navbar-light-toggler-border: #CCCCCCFF;
   --pgn-color-body-bg: var(--pgn-color-light-base);
   --pgn-color-headings-base: var(--pgn-color-primary-base);
   --pgn-color-gray-500: var(--pgn-color-gray-base); /** Gray color of level 500. */
@@ -246,6 +248,9 @@
   --pgn-color-theme-active-light: var(--pgn-color-light-900); /** Theme-specific light active color. */
   --pgn-color-theme-active-dark: var(--pgn-color-dark-900); /** Theme-specific dark active color. */
   --pgn-color-btn-hover-bg-outline-primary: var(--pgn-color-primary-100);
+  --pgn-color-nav-link-text-base: var(--pgn-color-primary-500);
+  --pgn-color-navbar-light-text: #001E44FF;
+  --pgn-color-navbar-light-active: #001E44FF;
   --pgn-color-text-muted: var(--pgn-color-gray-500);
   --pgn-color-action-default-gray-500: #575757FF;
   --pgn-color-action-default-primary-100: #D3D8DEFF;
