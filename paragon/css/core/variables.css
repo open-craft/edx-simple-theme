@@ -7,6 +7,9 @@
   --pgn-size-form-input-radius-border-base: 0;
   --pgn-size-bx-card-border-radius: 0;
   --pgn-size-bx-action-min-width: min(200px, 100%);
+  --pgn-size-text-callout-padding: 1.5rem;
+  --pgn-size-text-callout-width: 40%;
+  --pgn-size-text-callout-gap: 1.5rem;
   --pgn-spacing-spacer-base: 1rem; /** Basic space value */
   --pgn-spacing-grid-gutter-width: 32px; /** Grid gutter width value. */
   --pgn-typography-btn-font-size-base: 1rem;
@@ -45,6 +48,9 @@
   --pgn-typography-next-step-title-font-weight: 700;
   --pgn-typography-next-step-title-line-height-base: 1.7;
   --pgn-typography-next-step-title-line-height-mobile: 1.3333;
+  --pgn-typography-text-callout-font-size: 1.5rem;
+  --pgn-typography-text-callout-font-weight: 400;
+  --pgn-typography-text-callout-line-height: 1.3333;
   --pgn-typography-display-font-family: Sora,sans-serif;
   --pgn-wgu-size-border-radius-base: 16px;
   --pgn-wgu-size-border-radius-full: 9999px;
@@ -52,6 +58,7 @@
   --pgn-typography-next-step-label-font-size-mobile: var(--pgn-typography-font-size-micro);
   --pgn-typography-next-step-title-font-family: var(--pgn-typography-headings-font-family);
   --pgn-typography-next-step-title-font-size-base: var(--pgn-typography-font-size-h5-base);
+  --pgn-typography-text-callout-font-family: var(--pgn-typography-headings-font-family);
   --pgn-wgu-size-border-radius-xxs: calc(var(--pgn-wgu-size-border-radius-base) * 0.25);
   --pgn-wgu-size-border-radius-xs: calc(var(--pgn-wgu-size-border-radius-base) * .5);
   --pgn-wgu-size-border-radius-s: var(--pgn-wgu-size-border-radius-base);
@@ -65,6 +72,7 @@
   --pgn-size-bx-choice-border-radius: var(--pgn-wgu-size-border-radius-s);
   --pgn-size-bx-report-table-border-radius: var(--pgn-wgu-size-border-radius-s);
   --pgn-size-bx-media-border-radius: var(--pgn-wgu-size-border-radius-s);
+  --pgn-size-text-callout-border-radius: var(--pgn-wgu-size-border-radius-s);
   --pgn-two-column-block-image-size-border-radius-lg: var(--pgn-wgu-size-border-radius-m);
   --pgn-two-column-block-image-size-border-radius-sm: var(--pgn-wgu-size-border-radius-xs);
 }

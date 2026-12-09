@@ -1,0 +1,5 @@
+[color.text-callout.bg]
+"$value" = "#f0684a"
+
+[color.text-callout.text]
+"$value" = "{wgu.color.text.pure-white}"
