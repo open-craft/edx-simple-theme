@@ -1,0 +1,25 @@
+// Text callout: a paragraph the Text editor marks with the `text-callout` class
+// (the "Callout" entry of its Formats dropdown, added by frontend-plugin-exemplar).
+//
+// Colours live in tokens/themes/*/components/TextCallout.toml, shape and type in
+// tokens/core/text-callout.toml. The callout floats beside the text that follows it
+// from tablet width up, and is full width on mobile.
+
+p.text-callout {
+  background-color: var(--pgn-color-text-callout-bg);
+  color: var(--pgn-color-text-callout-text);
+  font-family: var(--pgn-typography-text-callout-font-family);
+  font-size: var(--pgn-typography-text-callout-font-size);
+  font-weight: var(--pgn-typography-text-callout-font-weight);
+  line-height: var(--pgn-typography-text-callout-line-height);
+  padding: var(--pgn-size-text-callout-padding);
+  // Three rounded corners; the bottom-right one is square.
+  border-radius: var(--pgn-size-text-callout-border-radius) var(--pgn-size-text-callout-border-radius) 0
+    var(--pgn-size-text-callout-border-radius);
+
+  @media (min-width: 768px) {
+    float: right;
+    width: var(--pgn-size-text-callout-width);
+    margin: 0 0 var(--pgn-size-text-callout-gap) var(--pgn-size-text-callout-gap);
+  }
+}
