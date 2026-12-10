@@ -1,2 +1,23 @@
 [ccblk.typography.headings.color]
 "$value" = "var(--pgn-color-headings-base)"
+
+# Bottom navigation, from the CC-2 design reference: white arrows with a navy
+# icon and white outlined dots on the navy background, the current dot in lake.
+# The arrow icon hover (darker navy) comes from the block's Paragon fallback.
+# The arrow hover background is set because WGU's primary-100 is almost white,
+# and the dots need their own values because the primary-based fallbacks are
+# navy, the same as the background. The dot hover follows dot-active.
+[ccblk.color.nav.arrow-icon]
+"$value" = "var(--pgn-wgu-color-icon-navy)"
+
+[ccblk.color.nav.arrow-bg-hover]
+"$value" = "var(--pgn-wgu-color-navy-50)"
+
+[ccblk.color.nav.dot-border]
+"$value" = "var(--pgn-color-white)"
+
+[ccblk.color.nav.dot-active]
+"$value" = "var(--pgn-wgu-color-lake-muted)"
+
+[ccblk.color.nav.dot-active-hover]
+"$value" = "color-mix(in srgb, var(--pgn-wgu-color-lake-muted), black 15%)"

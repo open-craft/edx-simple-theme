@@ -5,6 +5,11 @@
 
 :root, :host {
   --ccblk-typography-headings-color: var(--pgn-color-headings-base);
+  --ccblk-color-nav-arrow-icon: var(--pgn-wgu-color-icon-navy);
+  --ccblk-color-nav-arrow-bg-hover: var(--pgn-wgu-color-navy-50);
+  --ccblk-color-nav-dot-border: var(--pgn-color-white);
+  --ccblk-color-nav-dot-active: var(--pgn-wgu-color-lake-muted);
+  --ccblk-color-nav-dot-active-hover: color-mix(in srgb, var(--pgn-wgu-color-lake-muted), black 15%);
   --ccblk-spacing-badge-spacer-x: 2rem;
   --ccblk-spacing-badge-spacer-y: 0.5rem;
 }
