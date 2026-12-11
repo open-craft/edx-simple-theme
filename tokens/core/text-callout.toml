@@ -1,0 +1,25 @@
+[typography.text-callout.font.family]
+"$value" = "{typography.headings.font.family}"
+
+[typography.text-callout.font.size]
+"$value" = "1.5rem"
+
+[typography.text-callout.font.weight]
+"$type" = "fontWeight"
+"$value" = "400"
+
+[typography.text-callout.line-height]
+"$type" = "number"
+"$value" = "1.3333"
+
+[size.text-callout.border.radius]
+"$value" = "{wgu.size.border.radius.s}"
+
+[size.text-callout.padding]
+"$value" = "1.5rem"
+
+[size.text-callout.width]
+"$value" = "40%"
+
+[size.text-callout.gap]
+"$value" = "1.5rem"
