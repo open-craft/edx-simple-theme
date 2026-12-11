@@ -1,2 +1,17 @@
 [ccblk.typography.headings.color]
 "$value" = "var(--pgn-color-headings-base)"
+
+[ccblk.color.nav.arrow-icon]
+"$value" = "var(--pgn-wgu-color-icon-navy)"
+
+[ccblk.color.nav.arrow-bg-hover]
+"$value" = "var(--pgn-wgu-color-navy-50)"
+
+[ccblk.color.nav.dot-border]
+"$value" = "var(--pgn-color-white)"
+
+[ccblk.color.nav.dot-active]
+"$value" = "var(--pgn-wgu-color-lake-muted)"
+
+[ccblk.color.nav.dot-active-hover]
+"$value" = "color-mix(in srgb, var(--pgn-wgu-color-lake-muted), black 15%)"
