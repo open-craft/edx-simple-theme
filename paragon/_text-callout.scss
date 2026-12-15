@@ -12,6 +12,9 @@ p.text-callout {
   font-size: var(--pgn-typography-text-callout-font-size);
   font-weight: var(--pgn-typography-text-callout-font-weight);
   line-height: var(--pgn-typography-text-callout-line-height);
+  // Break words too long for the box (long links, pasted strings) instead of letting
+  // them run out of it: nothing else in the content area breaks them.
+  overflow-wrap: anywhere;
   padding: var(--pgn-size-text-callout-padding);
   // Three rounded corners; the bottom-right one is square.
   border-radius: var(--pgn-size-text-callout-border-radius) var(--pgn-size-text-callout-border-radius) 0
