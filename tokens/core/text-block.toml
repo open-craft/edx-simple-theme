@@ -1,0 +1,137 @@
+# Text (HTML) XBlock: core text layout and typography,
+# tokens/themes/*/components/TextBlock.toml; the column placement is in
+# paragon/_text-block.scss. "mobile" values apply up to 767px, "base" values from
+# 768px (tablet and desktop share the type scale).
+
+# ---------- title: the block's leading h1/h2 ----------
+
+[typography.text-block.title.font.family]
+"$value" = "{typography.headings.font.family}"
+
+[typography.text-block.title.font.weight]
+"$type" = "fontWeight"
+"$value" = "700"
+
+# 30px
+[typography.text-block.title.font.size.mobile]
+"$value" = "{typography.font.size.h3.base}"
+
+# 40px
+[typography.text-block.title.font.size.base]
+"$value" = "{typography.font.size.h1.base}"
+
+# 44px on 30px
+[typography.text-block.title.line-height.mobile]
+"$type" = "number"
+"$value" = "1.4667"
+
+# 58px on 40px
+[typography.text-block.title.line-height.base]
+"$type" = "number"
+"$value" = "1.45"
+
+# ---------- subtitle: any later h2/h3 ----------
+
+[typography.text-block.subtitle.font.family]
+"$value" = "{typography.headings.font.family}"
+
+[typography.text-block.subtitle.font.weight]
+"$type" = "fontWeight"
+"$value" = "700"
+
+# 20px
+[typography.text-block.subtitle.font.size.mobile]
+"$value" = "{typography.font.size.h5.base}"
+
+# 24px
+[typography.text-block.subtitle.font.size.base]
+"$value" = "{typography.font.size.h4.base}"
+
+[typography.text-block.subtitle.line-height]
+"$type" = "number"
+"$value" = "1.6"
+
+# ---------- body: paragraphs and list items ----------
+
+[typography.text-block.body.font.family]
+"$value" = "{typography.font.family.sans.serif}"
+
+[typography.text-block.body.font.weight]
+"$type" = "fontWeight"
+"$value" = "400"
+
+# 16px
+[typography.text-block.body.font.size.mobile]
+"$value" = "1rem"
+
+# 20px
+[typography.text-block.body.font.size.base]
+"$value" = "1.25rem"
+
+# 24px on 16px
+[typography.text-block.body.line-height.mobile]
+"$type" = "number"
+"$value" = "1.5"
+
+# 32px on 20px
+[typography.text-block.body.line-height.base]
+"$type" = "number"
+"$value" = "1.6"
+
+# ---------- vertical rhythm ----------
+# Literal rem values: Paragon's half-step spacers ("4.5", "5.5") cannot be referenced
+# from here because their keys contain a dot. The comments name the matching spacer.
+
+# Between paragraphs, and around subtitles. 24px = spacer-4.
+[spacing.text-block.flow.mobile]
+"$value" = "1.5rem"
+
+# 32px = spacer-4-5.
+[spacing.text-block.flow.base]
+"$value" = "2rem"
+
+# Title to the first paragraph. 32px = spacer-4-5.
+[spacing.text-block.title.mobile]
+"$value" = "2rem"
+
+# 48px = spacer-5.
+[spacing.text-block.title.base]
+"$value" = "3rem"
+
+# Space above and below the block. 48px = spacer-5.
+[spacing.text-block.block.mobile]
+"$value" = "3rem"
+
+# 64px = spacer-5-5.
+[spacing.text-block.block.base]
+"$value" = "4rem"
+
+# ---------- columns ----------
+# Gap between columns: 24px on mobile and tablet, 32px on desktop.
+
+[spacing.text-block.gutter.mobile]
+"$value" = "1.5rem"
+
+[spacing.text-block.gutter.tablet]
+"$value" = "1.5rem"
+
+[spacing.text-block.gutter.desktop]
+"$value" = "2rem"
+
+# Side margin the block adds on top of the LMS page wrappers. The chromeless
+# courseware page already pads the content by 20px on mobile (.course-wrapper main)
+# and 40px from 768px (plus .content-wrapper); the design asks for 24px / 24px / 32px,
+# so the block adds nothing by default. Tune here if those wrappers change.
+[size.text-block.margin.inline.mobile]
+"$value" = "0px"
+
+[size.text-block.margin.inline.tablet]
+"$value" = "0px"
+
+[size.text-block.margin.inline.desktop]
+"$value" = "0px"
+
+# Widest the 12 columns grow (the 1280px frame less its two 32px margins); beyond it
+# the content centres and the extra space becomes margin.
+[size.text-block.max-width]
+"$value" = "76rem"

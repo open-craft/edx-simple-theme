@@ -290,6 +290,9 @@
   --pgn-color-next-step-label: var(--pgn-wgu-color-lake-muted);
   --pgn-color-next-step-arrow-bg: var(--pgn-wgu-color-blue-muted);
   --pgn-color-next-step-previous-text: var(--pgn-wgu-color-navy-muted);
+  --pgn-color-text-block-title: var(--pgn-wgu-color-blue-muted);
+  --pgn-color-text-block-subtitle: var(--pgn-wgu-color-blue-muted);
+  --pgn-color-text-block-body: var(--pgn-wgu-color-navy-muted);
   --pgn-wgu-color-blue-500: var(--pgn-wgu-color-blue-base);
   --pgn-wgu-color-lake-500: var(--pgn-wgu-color-lake-base);
   --pgn-wgu-color-navy-500: var(--pgn-wgu-color-navy-base);
