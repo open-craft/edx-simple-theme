@@ -1,0 +1,8 @@
+[color.text-block.title]
+"$value" = "{wgu.color.blue.muted}"
+
+[color.text-block.subtitle]
+"$value" = "{wgu.color.blue.muted}"
+
+[color.text-block.body]
+"$value" = "{wgu.color.navy.muted}"
