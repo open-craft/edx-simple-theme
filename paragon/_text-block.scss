@@ -20,8 +20,23 @@
 // - the text callout: paragon/_text-callout.scss. The supporting image: its own
 //   partial. Both should size themselves with --text-block-step and the column
 //   variables below rather than percentages.
+//
+// Two renderings, both matched:
+// - classic: the content is the block wrapper's children ($text-block-root);
+// - "Apply theme styles" (the block's use_mfe_theming setting): edx-platform's
+//   html_block.js moves the content into a shadow root on that same wrapper, inside
+//   a <body> element, and attaches this stylesheet there. Selectors from the page
+//   do not cross the shadow boundary, so each rule also has a :host() form
+//   ($text-block-host), and the content's parent is that inner <body>.
 
-.xblock.xmodule_display.xmodule_HtmlBlock {
+$text-block-root: ".xblock.xmodule_display.xmodule_HtmlBlock";
+$text-block-host: ":host(#{$text-block-root})";
+// The element whose direct children are placed on the columns.
+$text-block-content: "#{$text-block-root}, #{$text-block-host} > body";
+
+// ---------- the block: columns, rhythm, padding and base type ----------
+#{$text-block-root},
+#{$text-block-host} {
   // ---------- column system (mobile first) ----------
   --text-block-columns: 4;
   --text-block-gutter: var(--pgn-spacing-text-block-gutter-mobile);
@@ -63,6 +78,52 @@
   line-height: var(--text-block-body-line-height);
   color: var(--pgn-color-text-block-body, #223e5d);
 
+  // ---------- tablet: 768px - 1023px ----------
+  @media (min-width: 768px) {
+    --text-block-columns: 6;
+    --text-block-gutter: var(--pgn-spacing-text-block-gutter-tablet);
+    --text-block-margin: var(--pgn-size-text-block-margin-inline-tablet);
+    --text-block-title-start: 1;
+    --text-block-title-span: 4;
+    --text-block-prose-start: 1;
+    --text-block-prose-span: 4;
+
+    --text-block-flow-space: var(--pgn-spacing-text-block-flow-base);
+    --text-block-title-space: var(--pgn-spacing-text-block-title-base);
+    --text-block-title-size: var(--pgn-typography-text-block-title-font-size-base);
+    --text-block-title-line-height: var(--pgn-typography-text-block-title-line-height-base);
+    --text-block-subtitle-size: var(--pgn-typography-text-block-subtitle-font-size-base);
+    --text-block-body-size: var(--pgn-typography-text-block-body-font-size-base);
+    --text-block-body-line-height: var(--pgn-typography-text-block-body-line-height-base);
+
+    padding-block: var(--pgn-spacing-text-block-block-base);
+  }
+
+  // ---------- desktop: 1024px and up ----------
+  // The title starts a column left of the text (the heading outdent).
+  @media (min-width: 1024px) {
+    --text-block-columns: 12;
+    --text-block-gutter: var(--pgn-spacing-text-block-gutter-desktop);
+    --text-block-margin: var(--pgn-size-text-block-margin-inline-desktop);
+    --text-block-title-start: 1;
+    --text-block-title-span: 7;
+    --text-block-prose-start: 3;
+    --text-block-prose-span: 6;
+  }
+}
+
+// In the shadow rendering, the <body> holding the content takes the host's type and
+// lays out like it. Paragon styles body with its own font, colour and background.
+#{$text-block-host} > body {
+  display: flow-root;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+#{$text-block-content} {
   // ---------- placement on the columns ----------
   > :not(script, .full-bleed, .full-bleed-content, .supporting-image, .text-callout) {
     box-sizing: border-box;
@@ -153,38 +214,5 @@
 
   :where(pre) {
     overflow-x: auto;
-  }
-
-  // ---------- tablet: 768px - 1023px ----------
-  @media (min-width: 768px) {
-    --text-block-columns: 6;
-    --text-block-gutter: var(--pgn-spacing-text-block-gutter-tablet);
-    --text-block-margin: var(--pgn-size-text-block-margin-inline-tablet);
-    --text-block-title-start: 1;
-    --text-block-title-span: 4;
-    --text-block-prose-start: 1;
-    --text-block-prose-span: 4;
-
-    --text-block-flow-space: var(--pgn-spacing-text-block-flow-base);
-    --text-block-title-space: var(--pgn-spacing-text-block-title-base);
-    --text-block-title-size: var(--pgn-typography-text-block-title-font-size-base);
-    --text-block-title-line-height: var(--pgn-typography-text-block-title-line-height-base);
-    --text-block-subtitle-size: var(--pgn-typography-text-block-subtitle-font-size-base);
-    --text-block-body-size: var(--pgn-typography-text-block-body-font-size-base);
-    --text-block-body-line-height: var(--pgn-typography-text-block-body-line-height-base);
-
-    padding-block: var(--pgn-spacing-text-block-block-base);
-  }
-
-  // ---------- desktop: 1024px and up ----------
-  // The title starts a column left of the text (the heading outdent).
-  @media (min-width: 1024px) {
-    --text-block-columns: 12;
-    --text-block-gutter: var(--pgn-spacing-text-block-gutter-desktop);
-    --text-block-margin: var(--pgn-size-text-block-margin-inline-desktop);
-    --text-block-title-start: 1;
-    --text-block-title-span: 7;
-    --text-block-prose-start: 3;
-    --text-block-prose-span: 6;
   }
 }

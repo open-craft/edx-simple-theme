@@ -1,28 +1,64 @@
 // Text callout: a paragraph the Text editor marks with the `text-callout` class
 // (the "Callout" entry of its Formats dropdown, added by frontend-plugin-exemplar).
 //
-// Colours live in tokens/themes/*/components/TextCallout.toml, shape and type in
-// tokens/core/text-callout.toml. The callout floats beside the text that follows it
-// from tablet width up, and is full width on mobile.
+// Colours live in tokens/themes/*/components/TextCallout.toml, shape, type and
+// spacing in tokens/core/text-callout.toml. The placement uses the Text block's
+// columns (paragon/_text-block.scss):
+// - desktop (1024px and up): floats right over columns 8-11 of 12, and the text
+//   that follows it wraps beside it;
+// - tablet and mobile: sits in the reading flow, as wide as the body text.
 
 p.text-callout {
+  --_text-callout-size: var(--pgn-typography-text-callout-font-size-mobile);
+  --_text-callout-line-height: var(--pgn-typography-text-callout-line-height-mobile);
+  --_text-callout-radius: var(--pgn-size-text-callout-border-radius-mobile);
+
   background-color: var(--pgn-color-text-callout-bg);
   color: var(--pgn-color-text-callout-text);
   font-family: var(--pgn-typography-text-callout-font-family);
-  font-size: var(--pgn-typography-text-callout-font-size);
+  font-size: var(--_text-callout-size);
   font-weight: var(--pgn-typography-text-callout-font-weight);
-  line-height: var(--pgn-typography-text-callout-line-height);
+  line-height: var(--_text-callout-line-height);
   // Break words too long for the box (long links, pasted strings) instead of letting
   // them run out of it: nothing else in the content area breaks them.
   overflow-wrap: anywhere;
+  box-sizing: border-box;
   padding: var(--pgn-size-text-callout-padding);
   // Three rounded corners; the bottom-right one is square.
-  border-radius: var(--pgn-size-text-callout-border-radius) var(--pgn-size-text-callout-border-radius) 0
-    var(--pgn-size-text-callout-border-radius);
+  border-radius: var(--_text-callout-radius) var(--_text-callout-radius) 0 var(--_text-callout-radius);
 
   @media (min-width: 768px) {
-    float: right;
-    width: var(--pgn-size-text-callout-width);
-    margin: 0 0 var(--pgn-size-text-callout-gap) var(--pgn-size-text-callout-gap);
+    --_text-callout-size: var(--pgn-typography-text-callout-font-size-base);
+    --_text-callout-line-height: var(--pgn-typography-text-callout-line-height-base);
+    --_text-callout-radius: var(--pgn-size-text-callout-border-radius-base);
+  }
+}
+
+// Inside the Text block, in both of its renderings (see paragon/_text-block.scss):
+// the classic one, and the shadow root that "Apply theme styles" puts the content in.
+.xblock.xmodule_display.xmodule_HtmlBlock,
+:host(.xblock.xmodule_display.xmodule_HtmlBlock) > body {
+  // HtmlBlockDisplay.css (openedx-platform) styles `.xmodule_HtmlBlock p` with a
+  // higher specificity than p.text-callout.
+  p.text-callout {
+    color: var(--pgn-color-text-callout-text);
+    font-size: var(--_text-callout-size);
+    line-height: var(--_text-callout-line-height) !important;
+  }
+
+  // Placement, for a callout that is a direct child of the block (the text-block
+  // placement rule skips it). In the reading flow it lines up with the body text.
+  > p.text-callout {
+    max-width: calc(var(--text-block-prose-span) * var(--text-block-step) - var(--text-block-gutter));
+    margin: var(--pgn-spacing-text-callout-flow) 0;
+    margin-inline-start: calc(var(--text-block-prose-start) * var(--text-block-step));
+
+    @media (min-width: 1024px) {
+      // Columns 8-11: four columns wide, one column in from the right edge.
+      float: right;
+      width: calc(4 * var(--text-block-step) - var(--text-block-gutter));
+      max-width: none;
+      margin: 0 var(--text-block-step) var(--text-block-gutter) var(--text-block-gutter);
+    }
   }
 }

@@ -1,25 +1,44 @@
+# Text callout: type, shape and spacing. Colours are in
+# tokens/themes/*/components/TextCallout.toml; the column placement is in
+# paragon/_text-callout.scss. "mobile" values apply up to 767px, "base" values from
+# 768px.
+
 [typography.text-callout.font.family]
 "$value" = "{typography.headings.font.family}"
-
-[typography.text-callout.font.size]
-"$value" = "1.5rem"
 
 [typography.text-callout.font.weight]
 "$type" = "fontWeight"
 "$value" = "400"
 
-[typography.text-callout.line-height]
-"$type" = "number"
-"$value" = "1.3333"
+# 20px
+[typography.text-callout.font.size.mobile]
+"$value" = "1.25rem"
 
-[size.text-callout.border.radius]
+# 30px
+[typography.text-callout.font.size.base]
+"$value" = "{typography.font.size.h3.base}"
+
+# 34px on 20px
+[typography.text-callout.line-height.mobile]
+"$type" = "number"
+"$value" = "1.7"
+
+# 44px on 30px
+[typography.text-callout.line-height.base]
+"$type" = "number"
+"$value" = "1.4667"
+
+# 16px
+[size.text-callout.border.radius.mobile]
 "$value" = "{wgu.size.border.radius.s}"
 
+# 24px
+[size.text-callout.border.radius.base]
+"$value" = "{wgu.size.border.radius.m}"
+
 [size.text-callout.padding]
-"$value" = "1.5rem"
+"$value" = "2rem"
 
-[size.text-callout.width]
-"$value" = "40%"
-
-[size.text-callout.gap]
-"$value" = "1.5rem"
+# Space above and below the callout when it sits in the reading flow (below 1024px).
+[spacing.text-callout.flow]
+"$value" = "2.5rem"
