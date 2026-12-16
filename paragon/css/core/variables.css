@@ -11,9 +11,7 @@
   --pgn-size-text-block-margin-inline-tablet: 0px;
   --pgn-size-text-block-margin-inline-desktop: 0px;
   --pgn-size-text-block-max-width: 76rem;
-  --pgn-size-text-callout-padding: 1.5rem;
-  --pgn-size-text-callout-width: 40%;
-  --pgn-size-text-callout-gap: 1.5rem;
+  --pgn-size-text-callout-padding: 2rem;
   --pgn-spacing-spacer-base: 1rem; /** Basic space value */
   --pgn-spacing-grid-gutter-width: 32px; /** Grid gutter width value. */
   --pgn-spacing-text-block-flow-mobile: 1.5rem;
@@ -25,6 +23,7 @@
   --pgn-spacing-text-block-gutter-mobile: 1.5rem;
   --pgn-spacing-text-block-gutter-tablet: 1.5rem;
   --pgn-spacing-text-block-gutter-desktop: 2rem;
+  --pgn-spacing-text-callout-flow: 2.5rem;
   --pgn-typography-btn-font-size-base: 1rem;
   --pgn-typography-btn-font-weight: 700;
   --pgn-typography-btn-line-height-base: 1.5;
@@ -72,9 +71,10 @@
   --pgn-typography-text-block-body-font-size-base: 1.25rem;
   --pgn-typography-text-block-body-line-height-mobile: 1.5;
   --pgn-typography-text-block-body-line-height-base: 1.6;
-  --pgn-typography-text-callout-font-size: 1.5rem;
   --pgn-typography-text-callout-font-weight: 400;
-  --pgn-typography-text-callout-line-height: 1.3333;
+  --pgn-typography-text-callout-font-size-mobile: 1.25rem;
+  --pgn-typography-text-callout-line-height-mobile: 1.7;
+  --pgn-typography-text-callout-line-height-base: 1.4667;
   --pgn-typography-display-font-family: Sora,sans-serif;
   --pgn-wgu-size-border-radius-base: 16px;
   --pgn-wgu-size-border-radius-full: 9999px;
@@ -90,6 +90,7 @@
   --pgn-typography-text-block-subtitle-font-size-base: var(--pgn-typography-font-size-h4-base);
   --pgn-typography-text-block-body-font-family: var(--pgn-typography-font-family-sans-serif);
   --pgn-typography-text-callout-font-family: var(--pgn-typography-headings-font-family);
+  --pgn-typography-text-callout-font-size-base: var(--pgn-typography-font-size-h3-base);
   --pgn-wgu-size-border-radius-xxs: calc(var(--pgn-wgu-size-border-radius-base) * 0.25);
   --pgn-wgu-size-border-radius-xs: calc(var(--pgn-wgu-size-border-radius-base) * .5);
   --pgn-wgu-size-border-radius-s: var(--pgn-wgu-size-border-radius-base);
@@ -103,7 +104,8 @@
   --pgn-size-bx-choice-border-radius: var(--pgn-wgu-size-border-radius-s);
   --pgn-size-bx-report-table-border-radius: var(--pgn-wgu-size-border-radius-s);
   --pgn-size-bx-media-border-radius: var(--pgn-wgu-size-border-radius-s);
-  --pgn-size-text-callout-border-radius: var(--pgn-wgu-size-border-radius-s);
+  --pgn-size-text-callout-border-radius-mobile: var(--pgn-wgu-size-border-radius-s);
+  --pgn-size-text-callout-border-radius-base: var(--pgn-wgu-size-border-radius-m);
   --pgn-two-column-block-image-size-border-radius-lg: var(--pgn-wgu-size-border-radius-m);
   --pgn-two-column-block-image-size-border-radius-sm: var(--pgn-wgu-size-border-radius-xs);
 }
