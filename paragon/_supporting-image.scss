@@ -1,0 +1,65 @@
+// Targetting both the native and the shadow-root versions for styling
+.xblock.xmodule_display.xmodule_HtmlBlock,
+:host(.xblock.xmodule_display.xmodule_HtmlBlock) > body {
+  // base styles of the supporting image class
+  .supporting-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--pgn-size-border-radius-lg);
+
+    // Mobile: 24px vertical spacing matches --text-block-flow-space.
+    margin-block: var(--text-block-flow-space, 1.5rem);
+
+    @media (min-width: 768px) {
+      float: right;
+      clear: right;
+      max-width: none;
+      // Tablet & desktop: 16px vertical spacing around the floated image.
+      margin-block: 1rem;
+
+      // Tablet: columns 4-6 of 6 - covers the last column
+      --supporting-image-start: 3; // 0-indexed: starts at column 4
+      --supporting-image-span: 3;
+
+      --_image-end: calc(var(--supporting-image-start) + var(--supporting-image-span));
+    }
+
+    @media (min-width: 1024px) {
+      // Desktop: columns 8-11 of 12 - leaves the last column empty.
+      --supporting-image-start: 7; // 0-indexed: starts at column 8
+      --supporting-image-span: 4;
+    }
+  }
+
+  // Direct child of the block (not wrapped in <p>). The width, start and end can use the
+  // "text-block" sizes directly.
+  > .supporting-image {
+    margin-inline: 0;
+
+    @media (min-width: 768px) {
+      width: calc(var(--supporting-image-span) * var(--text-block-step) - var(--text-block-gutter));
+      margin-inline-start: var(--text-block-gutter);
+      margin-inline-end: calc((var(--text-block-columns) - var(--_image-end)) * var(--text-block-step));
+    }
+  }
+
+  // Wrapped inside a prose <p> tag, the "block-step" size needs to re-calculated from
+  // the inner width of the <p> tag as 100% here is just the width of the prose content
+  // and not the full width of the HTML block.
+  > p .supporting-image {
+    @media (min-width: 768px) {
+      // Calculate the step size using prose-span instead of the block-columns.
+      // eg., outer 1280px/12cols full == inner 640px/6cols of prose
+      --_step: calc((100% + var(--text-block-gutter)) / var(--text-block-prose-span));
+      --_prose-end: calc(var(--text-block-prose-start) + var(--text-block-prose-span));
+      --_image-end: calc(var(--supporting-image-start) + var(--supporting-image-span));
+
+      width: calc(var(--supporting-image-span) * var(--_step) - var(--text-block-gutter));
+      margin-inline-start: var(--text-block-gutter);
+      margin-inline-end: calc((var(--_prose-end) - var(--_image-end)) * var(--_step));
+    }
+  }
+}
