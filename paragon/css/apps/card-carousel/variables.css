@@ -12,4 +12,7 @@
   --ccblk-color-nav-dot-active-hover: color-mix(in srgb, var(--pgn-wgu-color-lake-muted), black 15%);
   --ccblk-spacing-badge-spacer-x: 2rem;
   --ccblk-spacing-badge-spacer-y: 0.5rem;
+  --ccblk-spacing-card-padding: var(--ccblk-spacing-deck-gap) clamp(1.5rem, 50% - 10rem, 100% / 6);
+  --ccblk-spacing-container-padding: var(--ccblk-spacing-deck-gap) clamp(1rem, 4vw, 3rem);
+  --ccblk-spacing-deck-gap: clamp(2rem, 5vw, 4rem);
 }

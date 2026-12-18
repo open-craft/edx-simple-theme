@@ -3,3 +3,13 @@
 
 [ccblk.spacing.badge.spacer-y]
 "$value" = "0.5rem"
+
+[ccblk.spacing.card-padding]
+# Inset each side by one sixth, reducing toward 1.5rem to leave room for 20rem of text.
+"$value" = "var(--ccblk-spacing-deck-gap) clamp(1.5rem, 50% - 10rem, 100% / 6)"
+
+[ccblk.spacing.container-padding]
+"$value" = "var(--ccblk-spacing-deck-gap) clamp(1rem, 4vw, 3rem)"
+
+[ccblk.spacing.deck-gap]
+"$value" = "clamp(2rem, 5vw, 4rem)"
