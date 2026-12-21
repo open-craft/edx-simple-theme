@@ -1,0 +1,214 @@
+// Text (HTML) XBlock: core text layout and typography
+//
+// Values live in tokens/core/text-block.toml (type, spacing, sizes) and
+// tokens/themes/*/components/TextBlock.toml (colours). The selectors use the block's
+// own LMS markup, so authors add no class. Every rule is scoped to the block because
+// this stylesheet is also loaded by the frontend apps.
+//
+// Layout: the block stays in normal flow (flow-root, not grid) so floated elements
+// such as the text callout wrap the text beside them. Direct children are placed on
+// a 4 / 6 / 12 column grid (mobile / tablet / desktop) with a left margin and a
+// max-width counted in column "steps" (one column plus one gap).
+//
+// Owned elsewhere, and deliberately not styled here:
+// - full-bleed images and .full-bleed-content: the comprehensive LMS theme
+//   (wgu-release/comprehensive/ulmo, wgu_custom.scss) stretches them with
+//   `margin-left: calc(50% - 50vw)`, which needs their parent to span the whole,
+//   centred block. They and the children that contain them are left unplaced, and
+//   nothing here clips (no overflow, contain or transform on the block).
+// - the spacing between blocks (.vert): also the comprehensive theme.
+// - the text callout: paragon/_text-callout.scss. The supporting image: its own
+//   partial. Both should size themselves with --text-block-step and the column
+//   variables below rather than percentages.
+//
+// Two renderings, both matched:
+// - classic: the content is the block wrapper's children;
+// - "Apply theme styles" (the block's use_mfe_theming setting): edx-platform's
+//   html_block.js moves the content into a shadow root on that same wrapper, inside
+//   a <body> element, and attaches this stylesheet there. Selectors from the page
+//   do not cross the shadow boundary, so each rule also has a :host() form,
+//   and the content's parent is that inner <body>.
+
+// ---------- the block: columns, rhythm, padding and base type ----------
+.xblock.xmodule_display.xmodule_HtmlBlock,
+:host(.xblock.xmodule_display.xmodule_HtmlBlock) {
+  // ---------- column system (mobile first) ----------
+  --text-block-columns: 4;
+  --text-block-gutter: var(--pgn-spacing-text-block-gutter-mobile);
+  --text-block-margin: var(--pgn-size-text-block-margin-inline-mobile);
+  --text-block-title-start: 0;
+  --text-block-title-span: 4;
+  --text-block-prose-start: 0;
+  --text-block-prose-span: 4;
+  // One column plus one gap. The percentage resolves where the variable is used: in
+  // a direct child's max-width or margin it is the block's content width.
+  --text-block-step: calc((100% + var(--text-block-gutter)) / var(--text-block-columns));
+
+  // ---------- rhythm and type (mobile first) ----------
+  --text-block-flow-space: var(--pgn-spacing-text-block-flow-mobile);
+  --text-block-title-space: var(--pgn-spacing-text-block-title-mobile);
+  --text-block-title-size: var(--pgn-typography-text-block-title-font-size-mobile);
+  --text-block-title-line-height: var(--pgn-typography-text-block-title-line-height-mobile);
+  --text-block-subtitle-size: var(--pgn-typography-text-block-subtitle-font-size-mobile);
+  --text-block-body-size: var(--pgn-typography-text-block-body-font-size-mobile);
+  --text-block-body-line-height: var(--pgn-typography-text-block-body-line-height-mobile);
+
+  // Per-child placement, inherited from here and overridden by the title. Only the
+  // direct-child placement rule below reads these.
+  --_text-block-start: var(--text-block-prose-start);
+  --_text-block-span: var(--text-block-prose-span);
+  --_text-block-space-after: var(--text-block-flow-space);
+
+  // flow-root contains floats that outlast the text.
+  display: flow-root;
+  box-sizing: border-box;
+  // Centred with padding rather than margins, so the block's box keeps the width of
+  // its container and full-bleed content still finds the viewport's centre.
+  padding-block: var(--pgn-spacing-text-block-block-mobile);
+  padding-inline: max(var(--text-block-margin), (100% - var(--pgn-size-text-block-max-width)) / 2);
+
+  font-family: var(--pgn-typography-text-block-body-font-family);
+  font-size: var(--text-block-body-size);
+  font-weight: var(--pgn-typography-text-block-body-font-weight);
+  line-height: var(--text-block-body-line-height);
+  color: var(--pgn-color-text-block-body, #223e5d);
+
+  // ---------- tablet: 768px - 1023px ----------
+  @media (min-width: 768px) {
+    --text-block-columns: 6;
+    --text-block-gutter: var(--pgn-spacing-text-block-gutter-tablet);
+    --text-block-margin: var(--pgn-size-text-block-margin-inline-tablet);
+    --text-block-title-start: 1;
+    --text-block-title-span: 4;
+    --text-block-prose-start: 1;
+    --text-block-prose-span: 4;
+
+    --text-block-flow-space: var(--pgn-spacing-text-block-flow-base);
+    --text-block-title-space: var(--pgn-spacing-text-block-title-base);
+    --text-block-title-size: var(--pgn-typography-text-block-title-font-size-base);
+    --text-block-title-line-height: var(--pgn-typography-text-block-title-line-height-base);
+    --text-block-subtitle-size: var(--pgn-typography-text-block-subtitle-font-size-base);
+    --text-block-body-size: var(--pgn-typography-text-block-body-font-size-base);
+    --text-block-body-line-height: var(--pgn-typography-text-block-body-line-height-base);
+
+    padding-block: var(--pgn-spacing-text-block-block-base);
+  }
+
+  // ---------- desktop: 1024px and up ----------
+  // The title starts a column left of the text (the heading outdent).
+  @media (min-width: 1024px) {
+    --text-block-columns: 12;
+    --text-block-gutter: var(--pgn-spacing-text-block-gutter-desktop);
+    --text-block-margin: var(--pgn-size-text-block-margin-inline-desktop);
+    --text-block-title-start: 1;
+    --text-block-title-span: 7;
+    --text-block-prose-start: 3;
+    --text-block-prose-span: 6;
+  }
+}
+
+// In the shadow rendering, the <body> holding the content takes the host's type and
+// lays out like it. Paragon styles body with its own font, colour and background.
+:host(.xblock.xmodule_display.xmodule_HtmlBlock) > body {
+  display: flow-root;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.xblock.xmodule_display.xmodule_HtmlBlock,
+:host(.xblock.xmodule_display.xmodule_HtmlBlock) > body {
+  // ---------- placement on the columns ----------
+  > :not(script, .full-bleed, .full-bleed-content, .supporting-image, .text-callout) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: calc(var(--_text-block-span) * var(--text-block-step) - var(--text-block-gutter));
+    // Also neutralises the upstream margins, including the p + p adjacency rule.
+    margin: 0 0 var(--_text-block-space-after);
+    margin-inline-start: calc(var(--_text-block-start) * var(--text-block-step));
+    overflow-wrap: anywhere;
+  }
+
+  // A child holding full-bleed content (an image the editor wrapped in a <p>, for
+  // instance) spans the whole block, so the full-bleed maths still works. Kept apart
+  // from the rule above so that, without :has() support, only this rule is dropped.
+  > :has(.full-bleed, .full-bleed-content) {
+    max-width: none;
+    margin-inline-start: 0;
+  }
+
+  > :last-child {
+    --_text-block-space-after: 0;
+  }
+
+  // ---------- headings ----------
+  // Subtitles: any h2/h3 that is not the title.
+  > :is(h2, h3) {
+    font-family: var(--pgn-typography-text-block-subtitle-font-family);
+    font-size: var(--text-block-subtitle-size);
+    font-weight: var(--pgn-typography-text-block-subtitle-font-weight);
+    line-height: var(--pgn-typography-text-block-subtitle-line-height);
+    letter-spacing: normal;
+    color: var(--pgn-color-text-block-subtitle, #3874bc);
+  }
+
+  // Title: the leading h1/h2. Until the XBlock runtime removes it, a JSON init-args
+  // <script> is rendered as the first child, so match the heading after it too.
+  > :is(h1, h2):first-child,
+  > script:first-child + :is(h1, h2) {
+    --_text-block-start: var(--text-block-title-start);
+    --_text-block-span: var(--text-block-title-span);
+    --_text-block-space-after: var(--text-block-title-space);
+
+    font-family: var(--pgn-typography-text-block-title-font-family);
+    font-size: var(--text-block-title-size);
+    font-weight: var(--pgn-typography-text-block-title-font-weight);
+    line-height: var(--text-block-title-line-height);
+    letter-spacing: normal;
+    color: var(--pgn-color-text-block-title, #3874bc);
+  }
+
+  // ---------- body text ----------
+  // The callout paragraph keeps its own type: this selector would otherwise outrank
+  // p.text-callout, including the forced line-height.
+  > p:not(.text-callout),
+  > :is(ul, ol) li {
+    font-size: var(--text-block-body-size);
+    color: var(--pgn-color-text-block-body, #223e5d);
+    // HtmlBlockDisplay.css (openedx-platform) sets paragraph line-height with !important.
+    line-height: var(--text-block-body-line-height) !important;
+  }
+
+  > :is(ul, ol) {
+    padding: 0;
+    padding-inline-start: 1.5em;
+  }
+
+  > :is(ul, ol) > li {
+    margin: 0;
+
+    + li {
+      margin-block-start: var(--pgn-spacing-spacer-2);
+    }
+  }
+
+  // Inline text follows its paragraph rather than upstream's universal line-height.
+  > :is(h1, h2, h3, h4, h5, h6, p, ul, ol) :where(span, a, strong, b, em, i) {
+    line-height: inherit;
+  }
+
+  // ---------- no horizontal scrolling ----------
+  :where(img, video, iframe):not(.full-bleed) {
+    max-width: 100%;
+  }
+
+  :where(img):not(.full-bleed) {
+    height: auto;
+  }
+
+  :where(pre) {
+    overflow-x: auto;
+  }
+}

@@ -7,8 +7,23 @@
   --pgn-size-form-input-radius-border-base: 0;
   --pgn-size-bx-card-border-radius: 0;
   --pgn-size-bx-action-min-width: min(200px, 100%);
+  --pgn-size-text-block-margin-inline-mobile: 0px;
+  --pgn-size-text-block-margin-inline-tablet: 0px;
+  --pgn-size-text-block-margin-inline-desktop: 0px;
+  --pgn-size-text-block-max-width: 76rem;
+  --pgn-size-text-callout-padding: 2rem;
   --pgn-spacing-spacer-base: 1rem; /** Basic space value */
   --pgn-spacing-grid-gutter-width: 32px; /** Grid gutter width value. */
+  --pgn-spacing-text-block-flow-mobile: 1.5rem;
+  --pgn-spacing-text-block-flow-base: 2rem;
+  --pgn-spacing-text-block-title-mobile: 2rem;
+  --pgn-spacing-text-block-title-base: 3rem;
+  --pgn-spacing-text-block-block-mobile: 3rem;
+  --pgn-spacing-text-block-block-base: 4rem;
+  --pgn-spacing-text-block-gutter-mobile: 1.5rem;
+  --pgn-spacing-text-block-gutter-tablet: 1.5rem;
+  --pgn-spacing-text-block-gutter-desktop: 2rem;
+  --pgn-spacing-text-callout-margin: 1rem;
   --pgn-typography-btn-font-size-base: 1rem;
   --pgn-typography-btn-font-weight: 700;
   --pgn-typography-btn-line-height-base: 1.5;
@@ -16,6 +31,7 @@
   --pgn-typography-font-family-sans-serif: Lato, sans-serif, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; /** Sans-serif font family. */
   --pgn-typography-font-size-base: 16px; /** Base font size. */
   --pgn-typography-font-size-micro: 0.688rem; /** Micro utils text font size. */
+  --pgn-typography-font-size-h1-base: 2.5rem; /** Base font size of heading level 1. */
   --pgn-typography-font-size-h2-base: 2.125rem; /** Font size of heading level 2. */
   --pgn-typography-font-size-h3-base: 1.875rem; /** Font size of heading level 3. */
   --pgn-typography-font-size-h4-base: 1.5rem; /** Font size of heading level 4. */
@@ -45,6 +61,20 @@
   --pgn-typography-next-step-title-font-weight: 700;
   --pgn-typography-next-step-title-line-height-base: 1.7;
   --pgn-typography-next-step-title-line-height-mobile: 1.3333;
+  --pgn-typography-text-block-title-font-weight: 700;
+  --pgn-typography-text-block-title-line-height-mobile: 1.4667;
+  --pgn-typography-text-block-title-line-height-base: 1.45;
+  --pgn-typography-text-block-subtitle-font-weight: 700;
+  --pgn-typography-text-block-subtitle-line-height: 1.6;
+  --pgn-typography-text-block-body-font-weight: 400;
+  --pgn-typography-text-block-body-font-size-mobile: 1rem;
+  --pgn-typography-text-block-body-font-size-base: 1.25rem;
+  --pgn-typography-text-block-body-line-height-mobile: 1.5;
+  --pgn-typography-text-block-body-line-height-base: 1.6;
+  --pgn-typography-text-callout-font-weight: 400;
+  --pgn-typography-text-callout-font-size-mobile: 1.25rem;
+  --pgn-typography-text-callout-line-height-mobile: 1.7;
+  --pgn-typography-text-callout-line-height-base: 1.4667;
   --pgn-typography-display-font-family: Sora,sans-serif;
   --pgn-wgu-size-border-radius-base: 16px;
   --pgn-wgu-size-border-radius-full: 9999px;
@@ -52,6 +82,15 @@
   --pgn-typography-next-step-label-font-size-mobile: var(--pgn-typography-font-size-micro);
   --pgn-typography-next-step-title-font-family: var(--pgn-typography-headings-font-family);
   --pgn-typography-next-step-title-font-size-base: var(--pgn-typography-font-size-h5-base);
+  --pgn-typography-text-block-title-font-family: var(--pgn-typography-headings-font-family);
+  --pgn-typography-text-block-title-font-size-mobile: var(--pgn-typography-font-size-h3-base);
+  --pgn-typography-text-block-title-font-size-base: var(--pgn-typography-font-size-h1-base);
+  --pgn-typography-text-block-subtitle-font-family: var(--pgn-typography-headings-font-family);
+  --pgn-typography-text-block-subtitle-font-size-mobile: var(--pgn-typography-font-size-h5-base);
+  --pgn-typography-text-block-subtitle-font-size-base: var(--pgn-typography-font-size-h4-base);
+  --pgn-typography-text-block-body-font-family: var(--pgn-typography-font-family-sans-serif);
+  --pgn-typography-text-callout-font-family: var(--pgn-typography-headings-font-family);
+  --pgn-typography-text-callout-font-size-base: var(--pgn-typography-font-size-h3-base);
   --pgn-wgu-size-border-radius-xxs: calc(var(--pgn-wgu-size-border-radius-base) * 0.25);
   --pgn-wgu-size-border-radius-xs: calc(var(--pgn-wgu-size-border-radius-base) * .5);
   --pgn-wgu-size-border-radius-s: var(--pgn-wgu-size-border-radius-base);
@@ -65,6 +104,8 @@
   --pgn-size-bx-choice-border-radius: var(--pgn-wgu-size-border-radius-s);
   --pgn-size-bx-report-table-border-radius: var(--pgn-wgu-size-border-radius-s);
   --pgn-size-bx-media-border-radius: var(--pgn-wgu-size-border-radius-s);
+  --pgn-size-text-callout-border-radius-mobile: var(--pgn-wgu-size-border-radius-s);
+  --pgn-size-text-callout-border-radius-base: var(--pgn-wgu-size-border-radius-m);
   --pgn-two-column-block-image-size-border-radius-lg: var(--pgn-wgu-size-border-radius-m);
   --pgn-two-column-block-image-size-border-radius-sm: var(--pgn-wgu-size-border-radius-xs);
 }
