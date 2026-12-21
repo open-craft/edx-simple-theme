@@ -39,6 +39,7 @@
 [size.text-callout.padding]
 "$value" = "2rem"
 
-# Space above and below the callout when it sits in the reading flow (below 1024px).
-[spacing.text-callout.flow]
-"$value" = "2.5rem"
+# The callout's own space above and below, at every width, added to the paragraph
+# spacing. 16px.
+[spacing.text-callout.margin]
+"$value" = "1rem"

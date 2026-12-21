@@ -1,12 +1,5 @@
 // Text callout: a paragraph the Text editor marks with the `text-callout` class
 // (the "Callout" entry of its Formats dropdown, added by frontend-plugin-exemplar).
-//
-// Colours live in tokens/themes/*/components/TextCallout.toml, shape, type and
-// spacing in tokens/core/text-callout.toml. The placement uses the Text block's
-// columns (paragon/_text-block.scss):
-// - desktop (1024px and up): floats right over columns 8-11 of 12, and the text
-//   that follows it wraps beside it;
-// - tablet and mobile: sits in the reading flow, as wide as the body text.
 
 p.text-callout {
   --_text-callout-size: var(--pgn-typography-text-callout-font-size-mobile);
@@ -50,7 +43,7 @@ p.text-callout {
   // placement rule skips it). In the reading flow it lines up with the body text.
   > p.text-callout {
     max-width: calc(var(--text-block-prose-span) * var(--text-block-step) - var(--text-block-gutter));
-    margin: var(--pgn-spacing-text-callout-flow) 0;
+    margin: calc(var(--text-block-flow-space) + var(--pgn-spacing-text-callout-margin)) 0;
     margin-inline-start: calc(var(--text-block-prose-start) * var(--text-block-step));
 
     @media (min-width: 1024px) {
@@ -58,7 +51,8 @@ p.text-callout {
       float: right;
       width: calc(4 * var(--text-block-step) - var(--text-block-gutter));
       max-width: none;
-      margin: 0 var(--text-block-step) var(--text-block-gutter) var(--text-block-gutter);
+      margin: var(--pgn-spacing-text-callout-margin) var(--text-block-step) var(--pgn-spacing-text-callout-margin)
+        var(--text-block-gutter);
     }
   }
 }
