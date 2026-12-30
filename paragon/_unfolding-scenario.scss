@@ -1,14 +1,11 @@
-// Unfolding Scenario XBlock: WGU button shape and size
+// Unfolding Scenario XBlock: connects the theme values to the block's own tokens.
 //
-// The block exposes these values as tokens and declares their defaults on its own class,
-// so they have to be set on that same class: values on :root or :host lose to it. This
-// stylesheet loads after the block's own, so no !important or deeper selector is needed.
+// Values live in tokens/core/unfolding-scenario.toml. The block generates the defaults of
+// its tokens on its own class, so a value on :root would lose to them. This stylesheet
+// loads after the block's, so the same class is enough.
 .xblock-unfolding-scenario-block {
-  --unfolding-scenario-button-border-radius: var(--pgn-wgu-size-border-radius-full);
-  --unfolding-scenario-button-min-width: min(200px, 100%);
-  --unfolding-scenario-button-padding-y: 12px;
-  --unfolding-scenario-button-padding-x: 32px;
-
-  // Paragon derives the focus ring from its own button radius, not from the block's.
-  --pgn-size-btn-focus-border-radius-base: var(--pgn-wgu-size-border-radius-full);
+  --unfolding-scenario-button-border-radius: var(--pgn-size-unfolding-scenario-button-border-radius);
+  --unfolding-scenario-button-min-width: var(--pgn-size-unfolding-scenario-button-min-width);
+  --unfolding-scenario-button-padding-y: var(--pgn-spacing-unfolding-scenario-button-padding-y);
+  --unfolding-scenario-button-padding-x: var(--pgn-spacing-unfolding-scenario-button-padding-x);
 }

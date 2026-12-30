@@ -12,6 +12,7 @@
   --pgn-size-text-block-margin-inline-desktop: 0px;
   --pgn-size-text-block-max-width: 76rem;
   --pgn-size-text-callout-padding: 2rem;
+  --pgn-size-unfolding-scenario-button-min-width: min(12.5rem, 100%);
   --pgn-spacing-spacer-base: 1rem; /** Basic space value */
   --pgn-spacing-grid-gutter-width: 32px; /** Grid gutter width value. */
   --pgn-spacing-text-block-flow-mobile: 1.5rem;
@@ -24,6 +25,8 @@
   --pgn-spacing-text-block-gutter-tablet: 1.5rem;
   --pgn-spacing-text-block-gutter-desktop: 2rem;
   --pgn-spacing-text-callout-margin: 1rem;
+  --pgn-spacing-unfolding-scenario-button-padding-y: 0.75rem;
+  --pgn-spacing-unfolding-scenario-button-padding-x: 2rem;
   --pgn-typography-btn-font-size-base: 1rem;
   --pgn-typography-btn-font-weight: 700;
   --pgn-typography-btn-line-height-base: 1.5;
@@ -78,6 +81,7 @@
   --pgn-typography-display-font-family: Sora,sans-serif;
   --pgn-wgu-size-border-radius-base: 16px;
   --pgn-wgu-size-border-radius-full: 9999px;
+  --pgn-size-unfolding-scenario-button-border-radius: var(--pgn-wgu-size-border-radius-full);
   --pgn-typography-next-step-label-font-family: var(--pgn-typography-headings-font-family);
   --pgn-typography-next-step-label-font-size-mobile: var(--pgn-typography-font-size-micro);
   --pgn-typography-next-step-title-font-family: var(--pgn-typography-headings-font-family);

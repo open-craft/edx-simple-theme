@@ -1,0 +1,18 @@
+# Unfolding Scenario: shape and size of its buttons. The block owns the
+# --unfolding-scenario-* tokens and their defaults; paragon/_unfolding-scenario.scss
+# connects these values to them.
+
+[size.unfolding-scenario.button.border.radius]
+"$value" = "{wgu.size.border.radius.full}"
+
+# 200px, or the whole width when there is less room.
+[size.unfolding-scenario.button.min.width]
+"$value" = "min(12.5rem, 100%)"
+
+# 12px
+[spacing.unfolding-scenario.button.padding.y]
+"$value" = "0.75rem"
+
+# 32px
+[spacing.unfolding-scenario.button.padding.x]
+"$value" = "2rem"
