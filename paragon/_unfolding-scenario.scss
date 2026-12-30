@@ -1,0 +1,11 @@
+// Unfolding Scenario XBlock: connects the theme values to the block's own tokens.
+//
+// Values live in tokens/core/unfolding-scenario.toml. The block generates the defaults of
+// its tokens on its own class, so a value on :root would lose to them. This stylesheet
+// loads after the block's, so the same class is enough.
+.xblock-unfolding-scenario-block {
+  --unfolding-scenario-button-border-radius: var(--pgn-size-unfolding-scenario-button-border-radius);
+  --unfolding-scenario-button-min-width: var(--pgn-size-unfolding-scenario-button-min-width);
+  --unfolding-scenario-button-padding-y: var(--pgn-spacing-unfolding-scenario-button-padding-y);
+  --unfolding-scenario-button-padding-x: var(--pgn-spacing-unfolding-scenario-button-padding-x);
+}
